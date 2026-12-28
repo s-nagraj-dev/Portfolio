@@ -146,3 +146,33 @@ let width = window.innerWidth;
 window.addEventListener('resize', () => { if (window.innerWidth !== width) { width = window.innerWidth; resize(); } });
 resize();
 setMotion();
+
+// Contact form: send without leaving the page
+const form = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  // FormSubmit rejects pages opened straight from a folder
+  if (location.protocol === 'file:') {
+    formStatus.textContent = 'Sending works only from a web server. Please email s.nagraj.in@gmail.com instead.';
+    return;
+  }
+  const button = form.querySelector('button');
+  button.disabled = true;
+  formStatus.textContent = 'Sending...';
+  try {
+    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form)
+    });
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+    form.reset();
+    formStatus.textContent = 'Thank you, your message has been sent.';
+  } catch (error) {
+    formStatus.textContent = 'The message could not be sent. Please email s.nagraj.in@gmail.com instead.';
+  } finally {
+    button.disabled = false;
+  }
+});

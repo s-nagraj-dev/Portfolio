@@ -152,3 +152,12 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -.01em; }
   .project { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem; }
 }
 ol { list-style: none; }
+
+/* Contact form */
+#contact-form { display: flex; flex-direction: column; gap: .5rem; max-width: 36rem; }
+#contact-form input, #contact-form textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; padding: .65rem .8rem; margin-bottom: .5rem; width: 100%; }
+#contact-form textarea { resize: vertical; }
+#contact-form button { align-self: flex-start; font: inherit; font-weight: 600; cursor: pointer; }
+#contact-form button:disabled { opacity: .6; cursor: wait; }
+#contact-form .trap { position: absolute; left: -9999px; }
+.note { font-size: .85rem; color: var(--muted); }
